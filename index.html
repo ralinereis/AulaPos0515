@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Clínica de Psicologia</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%235b8a74'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="tela-login" class="login" hidden>
+    <form id="form-login" class="login-card" novalidate>
+      <div class="marca"><span class="logo"></span><h1 data-nome-clinica>Clínica de Psicologia</h1><p>Acesso restrito à equipe</p></div>
+      <div id="login-erro" class="alerta erro" role="alert" hidden></div>
+      <label class="campo"><span>E-mail</span><input type="email" name="email" autocomplete="username" required autofocus></label>
+      <label class="campo"><span>Senha</span><input type="password" name="senha" autocomplete="current-password" required></label>
+      <button class="btn primario largo" type="submit">Entrar</button>
+      <p class="nota">Dados sigilosos protegidos pela LGPD e pelo Código de Ética Profissional do Psicólogo.</p>
+    </form>
+  </section>
+
+  <!-- Aplicação -->
+  <div id="app" class="app" hidden>
+    <aside class="menu" id="menu">
+      <div class="marca-menu"><span class="logo"></span><strong data-nome-clinica>Clínica de Psicologia</strong></div>
+      <nav id="nav">
+        <a href="#/agenda" data-nav="agenda">📅 <span>Agenda</span></a>
+        <a href="#/pacientes" data-nav="pacientes">👤 <span>Pacientes</span></a>
+        <a href="#/financeiro" data-nav="financeiro">💰 <span>Financeiro</span></a>
+        <a href="#/configuracoes" data-nav="configuracoes" data-so-admin hidden>⚙️ <span>Configurações</span></a>
+      </nav>
+      <div class="usuario">
+        <div><strong id="usuario-nome"></strong><small id="usuario-papel"></small></div>
+        <button class="btn pequeno" id="btn-senha" type="button">Alterar senha</button>
+        <button class="btn pequeno" id="btn-sair" type="button">Sair</button>
+      </div>
+    </aside>
+    <div class="fundo-menu" id="fundo-menu"></div>
+    <div class="principal">
+      <header class="topo"><button class="btn-icone" id="btn-menu" aria-label="Abrir menu">☰</button><span data-nome-clinica></span></header>
+      <main id="conteudo" class="conteudo"></main>
+    </div>
+  </div>
+
+  <div id="modais"></div>
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pacientes.js"></script>
+  <script src="js/agenda.js"></script>
+  <script src="js/financeiro.js"></script>
+  <script src="js/configuracoes.js"></script>
+  <script>App.iniciar();</script>
+</body>
+</html>
